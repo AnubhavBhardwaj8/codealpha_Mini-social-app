@@ -1,0 +1,146 @@
+/* ===== Reset & base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #6c5ce7;
+  --primary-dark: #5941e0;
+  --bg: #f4f5f9;
+  --card: #ffffff;
+  --text: #1e1e2b;
+  --text-muted: #767a8a;
+  --border: #e6e6ef;
+  --danger: #e0245e;
+  --radius: 14px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Navbar ===== */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.navbar-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
+.nav-links { display: flex; gap: 8px; flex: 1; }
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; font-weight: 600;
+  color: var(--text-muted);
+}
+.nav-btn.active { background: var(--primary); color: #fff; }
+.nav-auth { display: flex; align-items: center; gap: 10px; }
+#nav-username { font-weight: 600; color: var(--text-muted); }
+
+/* ===== Buttons ===== */
+.btn {
+  border: none; border-radius: 10px; padding: 9px 16px;
+  font-weight: 600; cursor: pointer; font-size: 0.9rem;
+  transition: transform 0.05s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { color: var(--text); }
+.btn-block { width: 100%; }
+.btn-small { padding: 6px 12px; font-size: 0.82rem; }
+
+/* ===== Layout ===== */
+.container { max-width: 620px; margin: 0 auto; padding: 24px 16px 80px; }
+.view { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== Auth ===== */
+.auth-card {
+  background: var(--card); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 28px;
+  max-width: 380px; margin: 40px auto;
+}
+.auth-tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--bg); border-radius: 10px; padding: 4px; }
+.tab-btn { flex: 1; border: none; background: none; padding: 8px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text-muted); }
+.tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-form input, .auth-form textarea {
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 0.95rem; font-family: inherit;
+}
+.auth-form input:focus, .auth-form textarea:focus { outline: 2px solid var(--primary); }
+.form-error { color: var(--danger); font-size: 0.85rem; min-height: 18px; }
+
+/* ===== Composer ===== */
+.composer {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 20px;
+}
+.composer textarea {
+  width: 100%; border: none; resize: vertical; font-family: inherit;
+  font-size: 0.98rem; padding: 4px 0;
+}
+.composer textarea:focus { outline: none; }
+.composer-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+/* ===== Posts ===== */
+.feed-list { display: flex; flex-direction: column; gap: 14px; }
+.post-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+}
+.post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.avatar-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #a29bfe);
+  flex-shrink: 0;
+}
+.post-head-text { display: flex; flex-direction: column; flex: 1; }
+.post-author { font-weight: 700; font-size: 0.94rem; }
+.post-time { font-size: 0.78rem; color: var(--text-muted); }
+.post-content { font-size: 0.98rem; white-space: pre-wrap; margin-bottom: 10px; }
+.post-actions { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
+.btn-like.liked { color: var(--danger); font-weight: 700; }
+
+.comments-section { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+.comments-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.comment { font-size: 0.88rem; background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+.comment-author { font-weight: 700; margin-right: 6px; }
+.comment-form { display: flex; gap: 8px; }
+.comment-input {
+  flex: 1; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-family: inherit; font-size: 0.88rem;
+}
+.comment-input:focus { outline: 2px solid var(--primary); }
+
+/* ===== Profile ===== */
+.profile-header {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+}
+.profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.profile-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #a29bfe);
+}
+.profile-name { font-size: 1.3rem; font-weight: 800; }
+.profile-bio { color: var(--text-muted); margin: 8px 0 12px; }
+.profile-stats { display: flex; gap: 20px; font-size: 0.9rem; color: var(--text-muted); }
+.profile-stats b { color: var(--text); }
+.profile-actions { margin-top: 14px; }
+
+.empty-state { text-align: center; color: var(--text-muted); padding: 40px 0; }
